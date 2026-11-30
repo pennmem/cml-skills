@@ -107,7 +107,8 @@ def main(root=None, quick=False):
         fixed = np.array(pb_irt([[1000, 3000, 7000, 15000]]), dtype=float).tolist() == [[2000.0, 4000.0, 8000.0, 0.0]]
         print('  ' + ('ok    the installed pybeh.irt has the fix (pull request 7)' if fixed else
                       'NOTE  the installed pybeh.irt predates the fix and returns recall times for the longest '
-                      'trials; reinstall pybeh or use peers_analysis.irt_family'))
+                      'trials. Its version number did not change, so a plain pip install keeps it. Reinstall:\n'
+                      '        pip install --force-reinstall --no-deps git+https://github.com/pennmem/pybeh'))
     except ImportError:
         print('  NOTE  pybeh is not installed (pip install git+https://github.com/pennmem/pybeh); skipped')
     f = pa.irt_family(ev[1], min_lists=5)

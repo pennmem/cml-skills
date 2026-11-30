@@ -73,7 +73,10 @@ Install with `pip install git+https://github.com/pennmem/pybeh git+https://githu
   tests. In an older copy, for a trial with as many recalls as the matrix has columns, or one fewer, it returns
   a recall time where the last interval belongs, and it overwrites its input. With one matrix per session that
   corrupts 19% of Experiment 1 lists and 12% of Experiment 4 lists. `selftest.py` reports whether the installed
-  copy has the fix. Recompute any inter-response times that came from an older copy.
+  copy has the fix. The fix did not change the version number, so `pip install` and `pip install --upgrade` keep
+  a copy that is already installed; replace it with
+  `pip install --force-reinstall --no-deps git+https://github.com/pennmem/pybeh`. Recompute any inter-response
+  times that came from an older copy.
 - **`pybeh.p_stop_op`** raises an error when the time arguments are NumPy arrays (pass lists), and with the
   default mask it treats the last correct recall as the stop even if an intrusion followed.
 - **pybeh_pd** (pandas wrappers with tests). `pd_crp` and `pd_temp_fact` accept the loader's events directly with

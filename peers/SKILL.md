@@ -80,8 +80,8 @@ Full version with sources in `references/analysis.md`. The ones that are most of
 6. Quote a published N only after checking it against the public files (`selftest.py`, Part 2). They differ:
    for example the paper reports 98 completers of Experiment 4 and the public files hold 83.
 7. `pybeh.irt` was wrong until pull request 7 of `pennmem/pybeh` was merged (November 2026). `selftest.py` says
-   whether the installed copy has the fix. The other pybeh functions listed in `references/analysis.md` were
-   checked by hand.
+   whether the installed copy has the fix and how to reinstall if it does not (a plain `pip install` keeps an
+   old copy). The other pybeh functions listed in `references/analysis.md` were checked by hand.
 
 `pa.spc`, `pa.pfr`, `pa.lag_crp`, `pa.temporal_factor`, `pa.intrusions`, `pa.pli_by_lag`, `pa.irt_family` and
 `pa.recognition_rates` each return one row per subject and take `by=` for conditions.
