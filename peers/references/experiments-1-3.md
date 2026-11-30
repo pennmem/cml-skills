@@ -57,9 +57,12 @@ public files) are defined in `data.md`.
   lists 1-4 are two 0-8 and two 8-8; final free recall always [M][D].
 - Later sessions: 12 lists, 3 size, 3 animacy and 6 task-shift, two lists each of 0-0, 0-16 and 16-16 and three
   each of 0-8 and 8-8; lists 1-2 are one 0-8 and one 8-8 [P][D]. No list is without an encoding task [P][D].
-- Word onsets are 4, 12 and 20 s apart with 0, 8 and 16 s of arithmetic [D].
-- `peers.load_math(2)` gives every problem with its list, the word it preceded, the answer and whether it was
-  correct (93.5% overall) [D].
+- Word onsets are 4, 12 and 20 s apart with 0, 8 and 16 s of arithmetic [D]. The 8 and 16 s are nominal: the
+  logged periods last 6.4-8.0 s (median 7.4) and 14.4-16.0 s (median 15.4) [D].
+- `peers.load_math(2)` gives every completed problem with its list, the word it preceded, the answer and whether
+  it was correct (93.5% overall) [D].
+- In the public files: 166 subjects and 1,249 sessions, all complete. 164 are practice sessions (`LTP198` and
+  `LTP239` have no session-7 file) [D].
 
 ## Experiment 3: externalized recall
 
@@ -67,12 +70,14 @@ public files) are defined in `data.md`.
 - **Externalized group** (`group == 'EFR'`, LTP063-LTP209): subjects said every word that came to mind and
   pressed the spacebar after one they knew to be wrong or repeated [P]. Session 14 introduced the instruction
   after its third list, and five sessions followed [M]. Use sessions 15-19: with them the public files
-  reproduce Lohnas et al. (2015, Table 5). 92 subjects finished; 96 began [D]. The spacebar marks are not in
-  the public files.
+  reproduce Lohnas et al. (2015, Table 5). 96 subjects began, 95 have a session in 15-19 and 92 have all five;
+  the numbers below are for the 92 [D]. The spacebar marks are not in the public files.
 - **Standard group** (`group == 'IFR'`, LTP210 and later): ordinary instructions, sessions 16-19. 60 subjects [D].
 - Per list, sessions 15-19, the externalized group made 10.60 correct recalls, 0.69 prior-list intrusions, 1.39
   extra-list intrusions and 0.87 repetitions; the standard group made 10.66 correct recalls and 0.075 prior-list
-  intrusions [D]. Lohnas et al. (2015, Table 5) report 10.6, 0.68, 1.4 and 0.89, and 10.6 and 0.08.
+  intrusions [D]. Lohnas et al. (2015) report 10.6 and 0.68 (Table 5) and 1.4 and 0.89 (footnote 1) for 92
+  externalized-recall subjects, and 10.6 and 0.08 for 51 standard-recall subjects (Table 5). Their subjects
+  rejected 79% of their prior-list intrusions (Table 5), which the public files cannot show.
 
 ## Final free recall and recognition
 

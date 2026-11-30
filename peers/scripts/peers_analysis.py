@@ -28,7 +28,8 @@ MARKERS = ['o', 'D', 's']
 
 
 def _by(by):
-    return [by] if isinstance(by, str) else list(by or [])
+    by = [by] if isinstance(by, str) else list(by or [])
+    return [b for b in by if b != 'subject']                 # every measure is already by subject
 
 
 def _words(ev):
@@ -40,7 +41,8 @@ def _recalls(ev):
 
 
 def _lists(ev, by=()):
-    return _words(ev).drop_duplicates(KEYS)[KEYS + _by(by)]
+    cols = KEYS + [b for b in _by(by) if b not in KEYS]       # by may name a key: 'session' or 'list'
+    return _words(ev).drop_duplicates(KEYS)[cols]
 
 
 def _pybeh(name):
@@ -138,7 +140,9 @@ def intrusions(ev, by=()):
     """Mean counts per list: subject, *by, correct, pli, eli, repetitions, responses, n_lists.
 
     pli = prior-list intrusions (a word from an earlier list of the session), eli = extra-list intrusions,
-    repetitions = second and later reports of a word from the current list.
+    repetitions = second and later reports of a word from the current list. Every response counts, so an
+    intruding word said twice in a recall period is two intrusions. The mean is over all of the subject's
+    lists, including the first list of a session, which can draw no prior-list intrusion.
     """
     by = _by(by)
     L = _lists(ev, by).merge(_words(ev).groupby(KEYS, observed=True).recalled.sum().rename('correct').reset_index(),
@@ -183,6 +187,10 @@ def irt_family(ev, min_lists=5, by=()):
     intrusion came between them. A subject enters a partition only with at least min_lists lists in it,
     because with equal weighting one slow list from a subject with no other list in the partition can move a
     point. Do not pool these times across n_recalled: the curves differ, and each rises steeply at its end.
+
+    In the table returned, outpos is the rank among correct recalls (2 for the interval before the second
+    correct recall), not the events' outpos, which counts every response. min_lists counts lists, so a late
+    position of a curve can rest on fewer intervals than that.
     """
     by = _by(by)
     r = _recalls(ev).sort_values(KEYS + ['outpos'], kind='stable')
@@ -274,14 +282,42 @@ def plot_lag_crp(ax, summary, color=INK, marker='o', label=None):
     ax.set_ylim(bottom=0)
 
 
+def plot_irt_family(ax, family, partitions=None, min_subjects=2):
+    """The inter-response-time curves of irt_family(ev) on one axis: one curve per number of words recalled,
+    labeled with that number at its end, on a logarithmic axis, with 95% confidence intervals across subjects.
+    partitions: the values of n_recalled to draw (default: every one with at least min_subjects subjects).
+    Returns the list of partitions drawn.
+    """
+    parts = sorted(family.n_recalled.unique()) if partitions is None else list(partitions)
+    drawn = []
+    for n_rec in parts:
+        d = family[family.n_recalled == n_rec]
+        if d.subject.nunique() < min_subjects:
+            continue
+        s = summarize(d, 'irt', 'outpos')
+        plot_curve(ax, s.outpos, s['mean'], s.ci_hi - s['mean'], ms=3.2)
+        ax.annotate(str(n_rec), (s.outpos.iloc[-1], s.ci_hi.iloc[-1]), xytext=(0, 2 + 7 * (len(drawn) % 2)),
+                    textcoords='offset points', ha='center', va='bottom', fontsize=7.5, color=INK2)
+        drawn.append(n_rec)
+    ax.set_yscale('log')
+    ax.set_yticks([1, 2, 5, 10, 20])
+    ax.set_yticklabels(['1', '2', '5', '10', '20'])
+    ax.minorticks_off()
+    from matplotlib.ticker import MaxNLocator
+    ax.xaxis.set_major_locator(MaxNLocator(integer=True))
+    ax.set(xlabel='Output position', ylabel='Inter-response time (s)')
+    return drawn
+
+
 def standard_figure(ev, title=None, min_lists=5, partitions=4):
     """Four panels for one condition of list recall: serial position curve, probability of first recall,
-    lag-CRP, and the family of inter-response-time curves (the adjacent partitions that hold the most lists).
-    Error bars are 95% confidence intervals across subjects. Returns the figure (7.5 x 2.6 in); save as PDF.
+    lag-CRP (every output position), and the family of inter-response-time curves (the adjacent partitions that
+    hold the most lists). Error bars are 95% confidence intervals across subjects. Returns the figure
+    (7.5 x 2.95 in); save as PDF.
     """
     import matplotlib.pyplot as plt
     set_style()
-    fig, axs = plt.subplots(1, 4, figsize=(7.5, 2.6))
+    fig, axs = plt.subplots(1, 4, figsize=(7.5, 2.95))
     fig.subplots_adjust(left=0.07, right=0.99, top=0.86, bottom=0.2, wspace=0.42)
     n = ev.subject.nunique()
     s = summarize(spc(ev), 'prob', 'serialpos')
@@ -300,18 +336,7 @@ def standard_figure(ev, title=None, min_lists=5, partitions=4):
     counts = (irt_family(ev, min_lists=1).drop_duplicates(['subject', 'n_recalled'])
               .groupby('n_recalled').n_lists.sum())
     lo = max(counts.index, key=lambda a: sum(counts.get(a + i, 0) for i in range(partitions)))
-    for i, n_rec in enumerate(range(lo, lo + partitions)):
-        s = summarize(f[f.n_recalled == n_rec], 'irt', 'outpos')
-        if s.empty:
-            continue
-        plot_curve(axs[3], s.outpos, s['mean'], s.ci_hi - s['mean'], ms=3.2)
-        axs[3].annotate(str(n_rec), (s.outpos.iloc[-1], s.ci_hi.iloc[-1]), xytext=(0, 2 + 7 * (i % 2)),
-                        textcoords='offset points', ha='center', va='bottom', fontsize=7.5, color=INK2)
-    axs[3].set_yscale('log')
-    axs[3].set_yticks([1, 2, 5, 10, 20])
-    axs[3].set_yticklabels(['1', '2', '5', '10', '20'])
-    axs[3].minorticks_off()
-    axs[3].set(xlabel='Output position', ylabel='Inter-response time (s)')
+    plot_irt_family(axs[3], f, range(lo, lo + partitions), min_subjects=1)
     for ax, t in zip(axs, 'ABCD'):
         ax.set_title(t, loc='left', fontweight='bold')
     axs[3].set_title('by number recalled', loc='right', fontsize=7.5, color=INK2)
@@ -328,5 +353,7 @@ if __name__ == '__main__':
     out = sys.argv[2] if len(sys.argv) > 2 else f'peers{exp}_standard.pdf'
     e = peers.load_events(exp)
     e = e[e.session_complete]
+    if exp == 4:
+        e = e[e.session <= 22]                               # half of the words of session 23 are new
     standard_figure(e, title=f'PEERS Experiment {exp}, every subject and complete session').savefig(out)
     print('wrote', out)

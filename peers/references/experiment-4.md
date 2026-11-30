@@ -5,7 +5,8 @@ Source tags ([P] paper, [M] lab methods files, [W] wiki, [D] checked in the publ
 
 ## Design
 
-- 24 sessions, each with 24 lists of 24 words: 576 words a session [P][D].
+- 24 sessions, each with 24 lists of 24 words: 576 words a session [P][D]. The methods files describe no
+  practice session [M].
 - Every list is followed by 24 s of arithmetic (A + B + C = ?) and then 75 s of spoken recall [P]. There is no
   encoding task, no final free recall and no recognition test.
 - **Pre-list distractor.** Twelve of the 24 lists in every complete session are also preceded by 24 s of
@@ -25,11 +26,16 @@ Source tags ([P] paper, [M] lab methods files, [W] wiki, [D] checked in the publ
 ## What the public files hold
 
 - 127 subjects and 2,469 sessions; 83 subjects have 24 complete sessions and 84 have sessions 0-22 complete.
-  The paper reports 98 completers [P]. Ages 17-30 where given; 35 subjects have no age [D].
+  The paper reports 98 completers [P]. In the public files 98 subjects have a file for session 22 and 95 for
+  session 23, and 97 have at least 20 complete sessions. Of the 98, 15 lack 24 complete sessions: 10 have
+  session 23 but lack earlier sessions, 2 have one partial session, and 3 have no session 23 [D].
+  Ages 17-30 where given; 35 subjects have no age [D].
+- With no sample named, use every subject and the complete sessions 0-22 (N = 127).
 - 41 of the subjects had already done Experiments 1-3 [D]. Healey, Long and Kahana (2019) compared such
   practiced subjects with naive ones.
 - Recall probability is .48 on average (SD .19 across subjects) and does not depend on the pre-list distractor
-  (.479 without, .480 with) [D]. Subjects make 12.5 responses per list [D].
+  (.479 without, .480 with) [D]. Subjects make 12.5 responses per list [D]. In 1.1% of lists no word was
+  recalled (`data.md`, trap 13).
 - `peers.load_math(4)` gives every arithmetic problem, labeled `pre_list` or `post_list`, with accuracy 95.5% [D].
 
 ## Analyses done on these data
@@ -40,4 +46,4 @@ Source tags ([P] paper, [M] lab methods files, [W] wiki, [D] checked in the publ
   (2019, Figure 1).
 - Word and list predictors of recall: Aka, Phan and Kahana (2021), 98 subjects, 23 sessions.
 - For an analysis of subjects who saw the same words throughout, take those with sessions 0-22 present (86
-  subjects) or complete (84) [D].
+  subjects) or complete (84) [D]. Two of the 86 have one partial session (`LTP325` ses-14, `LTP331` ses-5).

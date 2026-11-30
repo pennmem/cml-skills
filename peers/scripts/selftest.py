@@ -113,10 +113,16 @@ def main(root=None, quick=False):
         print('  NOTE  pybeh is not installed (pip install git+https://github.com/pennmem/pybeh); skipped')
     f = pa.irt_family(ev[1], min_lists=5)
     part = f[f.n_recalled == 9]
-    check('inter-response times, Experiment 1, lists with 9 recalled: lists and subjects',
+    check('inter-response times, Experiment 1, every subject and session, lists with 9 recalled: lists and subjects',
           [int(part.drop_duplicates('subject').n_lists.sum()), part.subject.nunique()], [2806, 198])
     check('   mean time before recalls 2 and 9 (s)',
           pa.summarize(part, 'irt', 'outpos').set_index('outpos')['mean'].round(3).loc[[2, 9]].tolist(), [1.226, 9.735])
+    small = x[x.subject.isin(x.subject.unique()[:3])]
+    try:
+        rows = [len(fn(small, by=b)) for fn in (pa.recall_probability, pa.pfr, pa.intrusions) for b in ('session', 'list')]
+    except Exception as err:                                            # noqa: BLE001
+        rows = f'{type(err).__name__}: {err}'
+    check("measures grouped by 'session' and by 'list' (rows for three subjects)", rows, [21, 48, 336, 768, 21, 48])
 
     print('\nPart 2. Public files beside published numbers')
     any1 = ag[S[S.experiment == 1].subject.unique()].value_counts()
@@ -131,25 +137,27 @@ def main(root=None, quick=False):
     n2 = s2.assign(need=need).groupby('subject').agg(n=('session', 'nunique'), need=('need', 'first'))
     report('Experiment 2, subjects', f'{len(n2)} with a session; {int((n2.n == n2.need).sum())} with all 7 or 9 sessions',
            '157', 'Kahana et al., 2024, Table 1')
-    c4 = S[(S.experiment == 4) & S.session_complete].groupby('subject').session.nunique()
-    c4b = S[(S.experiment == 4) & S.session_complete & (S.session < 23)].groupby('subject').session.nunique()
-    report('Experiment 4, subjects', f'{S[S.experiment == 4].subject.nunique()} with a session; {int((c4 == 24).sum())} with 24 '
-           f'complete sessions; {int((c4b == 23).sum())} with sessions 0-22 complete', '98 completed 24 sessions',
-           'Kahana et al., 2024')
+    S4 = S[S.experiment == 4]
+    c4 = S4[S4.session_complete].groupby('subject').session.nunique()
+    c4b = S4[S4.session_complete & (S4.session < 23)].groupby('subject').session.nunique()
+    report('Experiment 4, subjects', f'{S4.subject.nunique()} with a session; {S4[S4.session == 22].subject.nunique()} with a '
+           f'file for session 22 and {S4[S4.session == 23].subject.nunique()} for session 23; {int((c4 >= 20).sum())} with at '
+           f'least 20 complete sessions; {int((c4 == 24).sum())} with 24 complete sessions; {int((c4b == 23).sum())} with '
+           f'sessions 0-22 complete', '98 completed 24 sessions', 'Kahana et al., 2024')
     report('Experiment 5, subjects', f'{S[S.experiment == 5].subject.nunique()}; '
            f'{S[(S.experiment == 5) & (S.has_ffr == True)].subject.nunique()} reached a recall session', '57',  # noqa: E712
            'Kahana et al., 2024; Katerman et al., 2022')
 
     e3 = ev[3][ev[3].session_complete]
     for grp, ses, pub in (('EFR', range(15, 20), 'correct 10.6, prior-list 0.68 (SEM 0.08), extra-list 1.4, repetitions 0.89; n = 92'),
-                          ('IFR', range(16, 20), 'correct 10.6, prior-list 0.08 (SEM 0.01); n = 51')):
+                          ('IFR', range(16, 20), 'correct 10.6, prior-list 0.08 (SEM 0.01); 51 subjects')):
         x = e3[(e3.group == grp) & e3.session.isin(list(ses))]
         k = x.groupby('subject', observed=True).session.nunique()
         t = pa.intrusions(x[x.subject.isin(k[k == len(ses)].index)])
         s = {c: pa.summarize(t, c).iloc[0] for c in ('correct', 'pli', 'eli', 'repetitions')}
         report(f'Experiment 3, {grp} group, per list', f"correct {s['correct']['mean']:.2f}, prior-list {s['pli']['mean']:.3f} "
                f"(SEM {s['pli']['sem']:.3f}), extra-list {s['eli']['mean']:.2f}, repetitions {s['repetitions']['mean']:.2f}; "
-               f"n = {int(s['correct']['n'])}", pub, 'Lohnas et al., 2015, Table 5')
+               f"n = {int(s['correct']['n'])} with every session", pub, 'Lohnas et al., 2015, Table 5 and footnote 1')
 
     v = ev[5]
     acc = v[v.type == 'WORD'].groupby('subject', observed=True).recalled.mean().mean()

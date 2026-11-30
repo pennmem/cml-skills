@@ -1,8 +1,9 @@
 # Figures for PEERS recall data
 
-`peers_analysis.set_style()` applies the settings below, `plot_curve` and `plot_lag_crp` draw in this style, and
-`standard_figure(ev)` makes the four-panel summary (serial position, first recall, lag-CRP, inter-response
-times). Look at every figure before delivering it.
+`peers_analysis.set_style()` applies the settings below; `plot_curve`, `plot_lag_crp` and `plot_irt_family` draw
+in this style on an axis you supply; and `standard_figure(ev)` makes the four-panel summary (serial position,
+first recall, lag-CRP, inter-response times) at 7.5 x 2.95 in. `plot_curve` sets no labels, ticks or limits:
+take them from the table below. Look at every figure before delivering it.
 
 ## Settings
 
@@ -31,13 +32,13 @@ times). Look at every figure before delivering it.
 | Serial position curve | Serial position, ticks at 1 and every fourth | Recall probability, 0 to 1 | |
 | Probability of first recall | Serial position | Probability of first recall, from 0 | |
 | Lag-CRP | Lag, -5 to 5, ticks at odd lags | Conditional response probability, from 0 | break the line at lag 0 |
-| Inter-response times | Output position | Inter-response time (s), log scale | one curve per number recalled, labeled |
+| Inter-response times | Output position | Inter-response time (s), log scale | one curve per number recalled, labeled at its end with that number (`plot_irt_family`) |
 | Intrusions | Type or list lag | Number per list, or proportion | |
 
 ## Error bars and captions
 
-- 95% confidence intervals unless there is a reason for SEM. Within-subject intervals (Loftus & Masson, 1994)
-  when the comparison is within subject.
+- 95% confidence intervals unless there is a reason for SEM: across subjects on a curve for one group,
+  within-subject intervals (Loftus & Masson, 1994) when the comparison is among conditions within subject.
 - The caption stands alone: what is plotted, what each line and panel is, what the error bars are, the number of
   subjects, and which sessions and lists went in.
 - State goodness of fit as RMSD in the units of the y-axis, not as R².
