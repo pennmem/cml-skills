@@ -13,8 +13,8 @@ mean across subjects with its standard error and 95% confidence interval.
 
 `by` names columns that are constant within a list (list_type, distractor, pre_distractor, session, group ...).
 lag_crp() and temporal_factor() call pybeh (pip install git+https://github.com/pennmem/pybeh). The rest needs
-only pandas and numpy. Do not use pybeh.irt until pennmem/pybeh pull request 7 is merged; irt_family() below
-takes the differences itself.
+only pandas and numpy. pybeh.irt was wrong until pennmem/pybeh pull request 7 was merged (November 2026);
+irt_family() below takes the differences itself and does not depend on it.
 """
 import numpy as np
 import pandas as pd

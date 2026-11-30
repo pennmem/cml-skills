@@ -69,10 +69,11 @@ Install with `pip install git+https://github.com/pennmem/pybeh git+https://githu
 - **pybeh** (matrix functions; no test suite). Checked against hand-worked examples in November 2026: `spc`,
   `pfr`, `pnr`, `crp`, `crl`, `temp_fact`, `pli`, `xli`, `reps` and `mask_maker.make_clean_recalls_mask2d` are
   correct. Feed them `peers.to_pybeh(ev)`.
-- **`pybeh.irt` is wrong on master.** For a trial with as many recalls as the matrix has columns, or one fewer,
-  it returns a recall time where the last interval belongs, and it overwrites its input. With one matrix per
-  session it corrupts 19% of Experiment 1 lists and 12% of Experiment 4 lists. Pull request 7 on
-  `pennmem/pybeh` fixes it and adds tests. `selftest.py` reports whether the installed copy has the fix.
+- **`pybeh.irt` was wrong until November 2026**, when pull request 7 on `pennmem/pybeh` fixed it and added
+  tests. In an older copy, for a trial with as many recalls as the matrix has columns, or one fewer, it returns
+  a recall time where the last interval belongs, and it overwrites its input. With one matrix per session that
+  corrupts 19% of Experiment 1 lists and 12% of Experiment 4 lists. `selftest.py` reports whether the installed
+  copy has the fix. Recompute any inter-response times that came from an older copy.
 - **`pybeh.p_stop_op`** raises an error when the time arguments are NumPy arrays (pass lists), and with the
   default mask it treats the last correct recall as the stop even if an intrusion followed.
 - **pybeh_pd** (pandas wrappers with tests). `pd_crp` and `pd_temp_fact` accept the loader's events directly with

@@ -17,8 +17,7 @@ If `scripts/` and `references/` sit beside this file, use them. Otherwise:
 ```bash
 SK=~/cml-skills
 [ -d $SK/.git ] || git clone --depth 1 https://github.com/pennmem/cml-skills $SK
-# until the pull request that adds this skill is merged, its files are on the branch peers-skill
-[ -d $SK/peers ] || { git -C $SK fetch --depth 1 origin peers-skill && git -C $SK checkout -q FETCH_HEAD; }
+[ -d $SK/peers ] || git -C $SK pull -q                     # a clone made before this skill was added
 export PEERS_SKILL=$SK/peers PEERS_DATA=~/peers-data
 bash $PEERS_SKILL/scripts/fetch_peers.sh $PEERS_DATA       # behavioral files only: under a minute, about 1 GB
 PKGS="git+https://github.com/pennmem/pybeh git+https://github.com/pennmem/pybeh_pd"
@@ -80,8 +79,9 @@ Full version with sources in `references/analysis.md`. The ones that are most of
 5. 95% confidence intervals; within-subject intervals for within-subject contrasts.
 6. Quote a published N only after checking it against the public files (`selftest.py`, Part 2). They differ:
    for example the paper reports 98 completers of Experiment 4 and the public files hold 83.
-7. `pybeh.irt` is wrong on master until pull request 7 of `pennmem/pybeh` is merged. The other pybeh functions
-   listed in `references/analysis.md` were checked by hand.
+7. `pybeh.irt` was wrong until pull request 7 of `pennmem/pybeh` was merged (November 2026). `selftest.py` says
+   whether the installed copy has the fix. The other pybeh functions listed in `references/analysis.md` were
+   checked by hand.
 
 `pa.spc`, `pa.pfr`, `pa.lag_crp`, `pa.temporal_factor`, `pa.intrusions`, `pa.pli_by_lag`, `pa.irt_family` and
 `pa.recognition_rates` each return one row per subject and take `by=` for conditions.

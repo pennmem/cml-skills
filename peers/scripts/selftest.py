@@ -106,8 +106,8 @@ def main(root=None, quick=False):
         check('largest difference from pybeh.pfr', float(np.abs(a - np.array(pb_pfr(m['recalls'], m['subjects'], 16))).max()), 0.0)
         fixed = np.array(pb_irt([[1000, 3000, 7000, 15000]]), dtype=float).tolist() == [[2000.0, 4000.0, 8000.0, 0.0]]
         print('  ' + ('ok    the installed pybeh.irt has the fix (pull request 7)' if fixed else
-                      'NOTE  the installed pybeh.irt still returns recall times for the longest trials; use '
-                      'peers_analysis.irt_family'))
+                      'NOTE  the installed pybeh.irt predates the fix and returns recall times for the longest '
+                      'trials; reinstall pybeh or use peers_analysis.irt_family'))
     except ImportError:
         print('  NOTE  pybeh is not installed (pip install git+https://github.com/pennmem/pybeh); skipped')
     f = pa.irt_family(ev[1], min_lists=5)

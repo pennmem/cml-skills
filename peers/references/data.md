@@ -103,8 +103,9 @@ BREAK_STOP, SESS_END`. `_VV` rows are vocalizations that are not words; the load
 11. **Stray values.** One recall is stamped 86.6 s into a 75-s period (`LTP354` ses-7, list 3). In Experiment 4,
     685 recalls fall in the first 200 ms. Sixteen confidence ratings are 0, 6 or 7; 8,051 probes have no rating
     and 2,467 no response.
-12. **`pybeh.irt` on master returns recall times in place of the last inter-response time** for the trials with
-    the most recalls. The fix is pull request 7 on `pennmem/pybeh`. Use `peers_analysis.irt_family`.
+12. **Older copies of `pybeh.irt` return recall times in place of the last inter-response time** for the trials
+    with the most recalls. Pull request 7 on `pennmem/pybeh` fixed it in November 2026, and `selftest.py` reports
+    whether the installed copy has the fix. `peers_analysis.irt_family` does not depend on it.
 
 ## 5. Public files versus published samples
 
