@@ -1,6 +1,6 @@
 ---
 name: peers
-description: Load, check and analyze the behavioral data of the PEERS experiments (1-5; ltpFR, ltpFR2, VFFR; OpenNeuro ds004395) with their methods, pybeh, and Michael Kahana's analysis and figure conventions. Use whenever PEERS, ltpFR, ltpFR2 or VFFR comes up, or a free-recall analysis is wanted on those data.
+description: Load, check and analyze the behavioral data of the PEERS experiments (1-5; ltpFR, ltpFR2, VFFR; OpenNeuro ds004395) with their methods, pybeh, and Michael Kahana's analysis and figure conventions, and find the recall films and figures already made from them. Use whenever PEERS, ltpFR, ltpFR2 or VFFR comes up, a free-recall analysis is wanted on those data, or someone asks for the recall film or the recall visualization work.
 ---
 
 # PEERS behavioral data
@@ -131,3 +131,20 @@ could change it, and the definition of any measure that has more than one in the
 files. Mark each number as computed from the public files, quoted from a paper you opened, or taken from these
 reference files. Prose that will go out under Michael Kahana's name goes through the `kahana-voice` skill, and
 manuscript work through `memory-publications`.
+
+## 8. Earlier work with these data
+
+**Recall films and figures (December 2026).** A film of free recall in which every recalled word is a dot at
+its own recall time and serial position, for immediate recall alone and for immediate beside delayed recall;
+clips of the serial position curve, of one list's recall, of immediate and delayed recall, of contiguity, and
+of recency and contiguity at three time scales; and the studies that led to them (dot figures of the recall
+time course, mean recall paths by starting word, trees of shared recall sequences). The code, the notes and an
+index with pictures of the main pieces are in the lab's private repository `pennmem/peers-recall-visualization`.
+
+Go there before you build a film or a figure of recall dynamics from these data, and whenever someone asks for
+the recall film or wants to continue that work. Read its `README.md` first. It says where the rendered films
+are kept, how to rebuild the films and clips from an empty folder, which checks a new render must pass, which
+pieces must be rendered again before they are reused, and the rules Michael Kahana set during the work: who is
+included in Experiments 2 and 4, conditioning each transition on the words still available, the check against
+pybeh, and the choices of display. In a cloud session, attach the repository before you clone it. If you
+cannot reach it, ask for access rather than start over.
