@@ -27,7 +27,7 @@ Mike Kahana's rule (December 2026): everything we make must be readable by a per
 | Analyses of behavioral data | the lab's analysis repository (`pennmem/peers-recall-visualization` until renamed), one folder per subject |
 | Data loader, experiment methods | `pennmem/cml-skills/peers/` (`peers` skill) |
 | Shared reference data (similarity matrices, word pools, classic datasets) | `pennmem/cmr_models/similarity/` and the places its README lists |
-| Large files | Box, never git; the README of the code that made each gives its location |
+| Large files | Under about 50 MB: in the repository. Larger: attached to a release of the same repository; the README of the code that made each gives its name, size and SHA-256. Never only on a personal computer, in Box or in a chat |
 
 If a home does not exist yet, create it in the project's pull request and say so. Write each fact in one
 place and point to it from the others.
