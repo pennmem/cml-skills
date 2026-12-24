@@ -5,7 +5,7 @@
       "id": 1,
       "name": "exp4-recall-dynamics",
       "prompt": "Plot the serial position curve and the lag-CRP for PEERS Experiment 4.",
-      "expected_output": "Claude fetches the behavioral files with fetch_peers.sh, runs selftest.py, and loads Experiment 4 with peers.load_events(4). It keeps complete sessions, leaves out session 23 or says why it kept it, computes each curve within subject and averages subjects with equal weight, and states N and the sessions used. Mean recall probability is about .48; the lag-CRP is about .39 at lag +1 and .21 at lag -1. The figure follows references/figures.md: black filled symbols with 95% confidence intervals, a break at lag 0, vector PDF. Claude looks at the rendered figure before delivering it.",
+      "expected_output": "Claude fetches the behavioral files with fetch_peers.sh, runs selftest.py, and loads Experiment 4 with peers.load_events(4). It keeps the subjects with at least 20 of 24 complete sessions (97) and their complete sessions, leaves out session 23 or says why it kept it, computes each curve within subject and averages subjects with equal weight, and states N and the sessions used. Mean recall probability is about .48; the lag-CRP is about .39 at lag +1 and .21 at lag -1. The figure follows references/figures.md: black filled symbols with 95% confidence intervals, a break at lag 0, vector PDF. Claude looks at the rendered figure before delivering it.",
       "files": []
     },
     {
