@@ -108,7 +108,6 @@ Full version with sources in `references/analysis.md`. The ones that are most of
 7. `pybeh.irt` was wrong until pull request 7 of `pennmem/pybeh` was merged (November 2026). `selftest.py` says
    whether the installed copy has the fix and how to reinstall if it does not (a plain `pip install` keeps an
    old copy). The other pybeh functions listed in `references/analysis.md` were checked by hand.
-
 8. Check your numbers against pybeh, or compute them with pybeh. If they differ, say so and say why.
 
 `pa.spc`, `pa.pfr`, `pa.lag_crp`, `pa.temporal_factor`, `pa.intrusions`, `pa.pli_by_lag`, `pa.irt_family` and
