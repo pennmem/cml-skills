@@ -1,6 +1,6 @@
 ---
 name: peers
-description: Load, check and analyze the behavioral data of the PEERS experiments (1-5; ltpFR, ltpFR2, VFFR; OpenNeuro ds004395) with their methods, pybeh, and Michael Kahana's analysis and figure conventions, and find the recall films and figures already made from them. Use whenever PEERS, ltpFR, ltpFR2 or VFFR comes up, a free-recall analysis is wanted on those data, or someone asks for the recall film or the recall visualization work.
+description: Load, check and analyze the behavioral data of the PEERS experiments (1-5; ltpFR, ltpFR2, VFFR; OpenNeuro ds004395) with their methods, pybeh, and Michael Kahana's analysis and figure conventions; also points to the intracranial FR1 and catFR1 data (ds004789, ds004809), the similarity matrices and the recall films. Use whenever PEERS, ltpFR, ltpFR2, VFFR, FR1, catFR1 or RAM free recall comes up, or a free-recall analysis is wanted on those data.
 ---
 
 # PEERS behavioral data
@@ -60,7 +60,9 @@ about half the sessions by final free recall. If a request names no experiment, 
 chose and why.
 
 Other references: `references/data.md` (files, columns, traps, how the public files differ from published
-samples), `references/analysis.md` (rules, functions, recipes), `references/figures.md`.
+samples), `references/analysis.md` (rules, functions, recipes), `references/figures.md`,
+`references/clinical-openneuro.md` (the intracranial FR1 and catFR1 data, which this loader does not read) and
+`references/similarity-and-classic-data.md` (LSA, word2vec and WAS matrices; Murdock 1962).
 
 ## 3. Loading
 
@@ -77,8 +79,14 @@ them: `serialpos`, `recalled`, `intrusion` (0 correct, k > 0 prior-list from k l
 `repeat`, `rectime` (ms), `outpos`. Conditions: `list_type`, `enc_task`, `distractor`, `final_distractor`,
 `group`, `pre_distractor`, `novel`, `age_group`. `peers.session_table()` lists every session with its flags.
 
-When a request names no sample, use every subject and the complete sessions (sessions 0-22 for Experiment 4),
-and say so. For the same sessions from every subject, take the completers (`references/data.md`, section 5).
+**Who is included (Michael Kahana's rule, December 2026).** Unless a request names another sample:
+
+- Experiment 2: only subjects who completed all of its sessions (152 in the public files).
+- Experiment 4: only subjects who completed at least 20 of the 24 sessions (97 in the public files). Session 23
+  counts toward the 20 and is left out of pooled analyses.
+- Other experiments: every subject and the complete sessions.
+
+Say which sample you used and its N (`references/data.md`, section 5, has the counts).
 
 ## 4. Analysis rules
 
@@ -88,7 +96,9 @@ Full version with sources in `references/analysis.md`. The ones that are most of
 2. Inter-response times: one curve per number of words recalled (`pa.irt_family`), from the intervals between
    successive correct recalls. Never pool across the number recalled.
 3. Lag-CRP over lags -5 to 5, excluding transitions to or from repetitions and intrusions (`pa.lag_crp`). Every
-   output position counts unless you pass `skip_first`; say which.
+   output position counts unless you pass `skip_first`; say which. **Any** measure of recall transitions, in a
+   table, a figure or a film, is conditioned on the transitions that were available: leave out words already
+   recalled and positions outside the list.
 4. No R². Give RMSD in the units of the data, beside the standard errors.
 5. 95% confidence intervals: across subjects on a single curve, within subject for a contrast among conditions
    that every subject contributes to.
@@ -98,6 +108,8 @@ Full version with sources in `references/analysis.md`. The ones that are most of
 7. `pybeh.irt` was wrong until pull request 7 of `pennmem/pybeh` was merged (November 2026). `selftest.py` says
    whether the installed copy has the fix and how to reinstall if it does not (a plain `pip install` keeps an
    old copy). The other pybeh functions listed in `references/analysis.md` were checked by hand.
+
+8. Check your numbers against pybeh, or compute them with pybeh. If they differ, say so and say why.
 
 `pa.spc`, `pa.pfr`, `pa.lag_crp`, `pa.temporal_factor`, `pa.intrusions`, `pa.pli_by_lag`, `pa.irt_family` and
 `pa.recognition_rates` each return one row per subject (and per level of the measure) and take `by=` for
@@ -132,19 +144,15 @@ files. Mark each number as computed from the public files, quoted from a paper y
 reference files. Prose that will go out under Michael Kahana's name goes through the `kahana-voice` skill, and
 manuscript work through `memory-publications`.
 
+An analysis or figure that will be reused, cited or handed on is a project under the `lab-project-standard`
+skill, where that skill is installed: its code and README go in the lab's analysis repository, and its handoff
+checklist is completed before the work is called finished.
+
 ## 8. Earlier work with these data
 
-**Recall films and figures (December 2026).** A film of free recall in which every recalled word is a dot at
-its own recall time and serial position, for immediate recall alone and for immediate beside delayed recall;
-clips of the serial position curve, of one list's recall, of immediate and delayed recall, of contiguity, and
-of recency and contiguity at three time scales; and the studies that led to them (dot figures of the recall
-time course, mean recall paths by starting word, trees of shared recall sequences). The code, the notes and an
-index with pictures of the main pieces are in the lab's private repository `pennmem/peers-recall-visualization`.
-
-Go there before you build a film or a figure of recall dynamics from these data, and whenever someone asks for
-the recall film or wants to continue that work. Read its `README.md` first. It says where the rendered films
-are kept, how to rebuild the films and clips from an empty folder, which checks a new render must pass, which
-pieces must be rendered again before they are reused, and the rules Michael Kahana set during the work: who is
-included in Experiments 2 and 4, conditioning each transition on the words still available, the check against
-pybeh, and the choices of display. In a cloud session, attach the repository before you clone it. If you
-cannot reach it, ask for access rather than start over.
+Recall films and figures (December 2026): a film in which every recalled word is a dot at its recall time and
+serial position, clips of the serial position curve, contiguity and recency, and the studies behind them. The
+code, notes and a picture index are in the lab's private repository `pennmem/peers-recall-visualization`. Read
+its `README.md` before you build a film or figure of recall dynamics or continue that work; it says where the
+rendered films are, how to rebuild them and which checks a new render must pass. In a cloud session, attach the
+repository before you clone it. If you cannot reach it, ask for access rather than start over.
