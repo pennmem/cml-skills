@@ -10,6 +10,7 @@ Claude Code skills for the Computational Memory Lab. Each top-level directory is
 | [`grading-assignments/`](grading-assignments/) | Auto-grade COGS 4290 student notebooks against the DataSolutions-BIDS reference answers and explain how the approaches differed. |
 | [`peers/`](peers/) | Load, check and analyze the behavioral data of the five PEERS experiments (ltpFR, ltpFR2, VFFR) from the public release, with each experiment's methods and the lab's analysis and figure conventions. Also points to the intracranial FR1 and catFR1 data and the similarity matrices. |
 | [`lab-project-standard/`](lab-project-standard/) | How analysis, simulation and model-fit projects are set up, documented and handed off so a lab member can continue them unaided: one README outline, plain names, a handoff checklist ending in a cold read. |
+| [`model-fitting/`](model-fitting/) | How to fit a CMR-family model: the plan Mike approves first, the lab's fitting code, the objective, noise, the search, the checks (null, recovery) and the report. |
 
 *(Add new skills as sibling directories. Each one needs a `SKILL.md` at its root — see `skill-creator` if you're writing one.)*
 
