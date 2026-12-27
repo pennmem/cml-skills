@@ -28,6 +28,7 @@ Mike Kahana's rule (December 2026): everything we make must be readable by a per
 | Data loader, experiment methods | `pennmem/cml-skills/peers/` (`peers` skill) |
 | Shared reference data (similarity matrices, word pools, classic datasets) | `pennmem/cmr_models/similarity/` and the places its README lists |
 | Large files | Under about 50 MB: in the repository. Larger: attached to a release of the same repository; the README of the code that made each gives its name, size and SHA-256. Never only on a personal computer, in Box or in a chat |
+| The project's page in Notion | One page with the status and links, where `nia-notion-map` says. Nothing is copied into it |
 
 If a home does not exist yet, create it in the project's pull request and say so. Write each fact in one
 place and point to it from the others.
@@ -52,7 +53,11 @@ Same headings, same order. It states what is true now; the order of events goes 
 - Read the repository's index and any earlier folder on the subject before writing anything new.
 - Start the folder, its README and one draft pull request on the first day.
 - Mike approves a written specification before any fit, or any analysis whose choices could change the answer.
-- A decision of Mike's, a trap, or a corrected error goes into the README the day it happens.
+  Otherwise act on your own recommendation and report it. Ask only what he must judge himself, one question at a
+  time, with your recommendation (Mike, December 2026).
+- A decision of Mike's, a trap, or a corrected error goes into the README the day it happens. When a result
+  overturns an earlier statement, search the repository for that statement and correct every copy.
+- Ask Mike to merge each finished piece. A new conversation and a lab member see only `main`.
 - A result is not recorded until it is in the Results table. Tables are CSV, figures PDF.
 - Names say what a thing does: `fit_time_of_day_model.py`, never `ana.py` or `fig2.py`.
 - Nothing in the folder may rest on a conversation, project memory or a link only Mike can open. Copy an
@@ -65,7 +70,7 @@ Do each, then tell Mike which are done and which are not and why. Never skip one
 - [ ] README complete, reread once as a stranger would read it.
 - [ ] The folder's check rerun and passing after any rename.
 - [ ] The repository's index has a row for the folder: question, one-line answer, status.
-- [ ] Pull request ready for review, and Mike asked to merge it.
+- [ ] Pull request ready for review, and Mike asked to merge it. The Notion page says what is true now.
 - [ ] If a fact about a code base or the data changed, the repository's README says so, and an edit to
       `cmr-models` or `peers` is proposed only if one of their rules or pointers changed.
 - [ ] **Cold read.** Give a fresh agent the folder and nothing else (this skill is the request to use one
