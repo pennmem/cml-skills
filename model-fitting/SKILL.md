@@ -43,6 +43,8 @@ which paper fitted which data, the curves Mike wants fitted, what was tried and 
   the mechanism. A local search does not repair a miss that no free parameter moves at its start.
 - Look at every curve and not only at the total. Standard errors across subjects are largest where a curve peaks, so
   the total can hide a lag-CRP that is much too flat. State the smallest standard error you allow.
+- Compare the recall of single words too. Every curve averages over words and hides a model that recalls the wrong ones
+  (`GUIDE.md`, section 9).
 - Choose the free parameters by what moves the statistics that miss: step each one from the start and compare the
   effect with the noise. Hold those that do nothing or that a free one imitates, and say so.
 - Hold out data (sessions) and at least one statistic the hypothesis is about, and report both.
