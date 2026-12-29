@@ -28,14 +28,16 @@ Mike Kahana's rule (December 2026): everything we make must be readable by a per
 | Data loader, experiment methods | `pennmem/cml-skills/peers/` (`peers` skill) |
 | Shared reference data (similarity matrices, word pools, classic datasets) | `pennmem/cmr_models/similarity/` and the places its README lists |
 | Large files | Under about 50 MB: in the repository. Larger: attached to a release of the same repository; the README of the code that made each gives its name, size and SHA-256. Never only on a personal computer, in Box or in a chat |
-| The project's page in Notion | One page with the status and links, where `nia-notion-map` says. Nothing is copied into it |
+| The project's page in Notion | Five minutes to read, where `nia-notion-map` says: the question, what is known with one figure, the next decision with what speaks for and against it, and how to continue, with a line to paste into a new chat. The evidence stays in the repository |
 
 If a home does not exist yet, create it in the project's pull request and say so. Write each fact in one
 place and point to it from the others.
 
 ## 2. The README of every folder
 
-Same headings, same order. It states what is true now; the order of events goes in `HISTORY.md`.
+Same headings, same order, two minutes to read (about 450 words). What does not fit goes beside it in `DETAILS.md`. It
+states what is true now; the order of events goes in `HISTORY.md`. A study of several steps also has a front page with one
+line for each step, a `DECISIONS.md` with what is open at its top, and one command that runs every check.
 
 1. **Question and answer.** One paragraph, the answer first, with numbers and units.
 2. **Status.** Finished, in progress or set aside; the date; that the work is Claude's and unchecked until
@@ -76,3 +78,5 @@ Do each, then tell Mike which are done and which are not and why. Never skip one
 - [ ] **Cold read.** Give a fresh agent the folder and nothing else (this skill is the request to use one
       agent for it). It must state the question, the answer, the decisions and the open items, and rerun the
       quickest check from the README alone. Fix what it could not do; record the date under Status.
+- [ ] **Before anyone builds on a result** (another fit, a paper), offer Mike a second fresh agent that gets the main
+      numbers from the raw data with its own code.
